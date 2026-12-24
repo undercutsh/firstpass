@@ -1,16 +1,20 @@
 name: evals
 
+# Manual only (Actions minutes are budgeted; see CLAUDE.md). Run from the Actions tab or `gh workflow run`.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   mock-evals:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
