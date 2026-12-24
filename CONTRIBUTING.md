@@ -37,12 +37,12 @@ node src/main.js --verify-only     # confirm model slugs resolve (needs key)
 node src/main.js --flagtest        # dispatcher flagging reliability
 ```
 
-Mock mode needs no API key and is what CI runs. See `evals/README.md` for the
+Mock mode needs no API key and is what the (manual-only) CI workflow runs. See `evals/README.md` for the
 full methodology.
 
 ## What CI checks
 
-Every push and PR runs `.github/workflows/evals.yml` (job `mock-evals`).
+When triggered manually, `.github/workflows/evals.yml` (job `mock-evals`).
 Fast static checks run first, then the eval harness. Run all of these from
 the repo root (except the `evals/` ones, noted below) before pushing so you
 aren't surprised by a red check:
@@ -163,3 +163,6 @@ those only run on Vercel. If you're touching either of those, verify with
 - `RESULTS.md` — the evaluation write-up
 - `skills/firstpass/` — the actual skill (SKILL.md + models.md)
 - `evals/` — the benchmark harness
+## GitHub Actions usage
+
+CI (`evals.yml`) is manual-only (`workflow_dispatch`) to conserve the shared Actions budget. Run the checks above locally before pushing, batch pushes to a couple per day, and do not add workflows or preview deploys without written justification. See `CLAUDE.md`.
