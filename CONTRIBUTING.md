@@ -42,7 +42,7 @@ full methodology.
 
 ## What CI checks
 
-Every push and PR runs `.github/workflows/evals.yml` (job `mock-evals`).
+When triggered manually, `.github/workflows/evals.yml` (job `mock-evals`).
 Fast static checks run first, then the eval harness. Run all of these from
 the repo root (except the `evals/` ones, noted below) before pushing so you
 aren't surprised by a red check:
