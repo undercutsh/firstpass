@@ -1,3 +1,9 @@
+> **HOSTING MOVED (2027-01-01): this project no longer deploys to Vercel.**
+> Vercel blocked the free account, so it now runs on **Cloudflare Workers**: https://getundercut.sh
+> The marketing site (`site/`) is a Cloudflare Worker with static assets plus a Node-style API shim (worker source: /mnt/project-files/cloudflare-migration/undercut in the personal-brand project). Deploy: copy `site/` (minus api, middleware.ts, vercel.json) into the worker `public/`, `npx wrangler@4 deploy`. Merging to main does NOT deploy.
+> Vercel is retired for this project (Git auto-deploy is off). Do not redeploy to Vercel, do not restore Vercel DNS, and do not
+> assume a push to `main` ships anything. Deploy by hand with `wrangler`. Details: `/mnt/project-files/cloudflare-migration/README.md` in the personal-brand project.
+
 <p align="center">
   <img src="assets/readme/undercut-lockup-horizontal.svg" alt="Undercut" width="220">
 </p>
